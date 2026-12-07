@@ -5,10 +5,9 @@ issues that include tokens, account data, or raw eval observations.
 
 This repository must remain private until a separate public-visibility
 authority is granted. Pull-request CI has `contents: read` at most and does
-not receive secrets. The separately dispatched live-smoke workflow uses only a
-`live-evals` environment whose custom deployment-branch policy admits only
-`main`. The workflow's default-branch guard and checkout are defense in depth;
-contributor refs cannot enter the secret-bearing environment.
+not receive secrets. The separately dispatched live-eval workflow moved to
+[askgina/evals](https://github.com/askgina/evals); no workflow in this
+repository uses the `live-evals` environment or its secrets.
 
 Forbidden in source, packages, archives, and receipts:
 

@@ -1,5 +1,13 @@
 # @askgina/evals
 
+> **Evals moved to [askgina/evals](https://github.com/askgina/evals).** The
+> public leaderboard ([evals.askgina.ai](https://evals.askgina.ai)), published
+> results, run records, and eval development live there. This copy stays in
+> `askgina/plugins` only because the release checks import it: the hermetic
+> replay receipt written and verified by `tools/pack-artifacts.ts` and
+> `tools/verify-artifacts.ts`, and the Codex marketplace smoke in CI. Do new
+> eval work in askgina/evals, not here.
+
 **What this answers:** _when a model is given the Ask Gina plugin, does it pick
 the right skill and tool, with the right arguments, and refuse what it must
 refuse?_ It does not grade prose quality. Most cases set `answer: not_scored` on
@@ -203,8 +211,11 @@ which dimension failed before blaming the model.
 | `src/live.ts`, `src/runner.ts`                                                             | Shared live CLI: flag parsing, run planning, journal, persistence.                                                                                |
 | `src/openrouter.ts`, `responses-api.ts`, `codex-cli.ts`, `claude-cli.ts`, `omp-harness.ts` | One adapter per runner.                                                                                                                           |
 | `src/public-*.ts`, `src/publication.ts`                                                    | Attempt capture and the public export pipeline.                                                                                                   |
-| `src/execution/`, `src/bin/execution.ts`                                                   | **Separate, experimental** transaction evals against a fake ledger (OMP only). Not covered by this README; see `ai_docs/execution-evals-flow.md`. |
-| `ai_docs/evals-handoff/` (repo root)                                                       | Public result DTOs, handoff notes, and consumer instructions.                                                                                     |
+| `src/execution/`, `src/bin/execution.ts`                                                   | **Separate, experimental** transaction evals against a fake ledger (OMP only). Not covered by this README; see [the design note][execution-flow]. |
+| [`ai_docs/evals-handoff/`][handoff] in askgina/evals                                       | Public result DTOs, handoff notes, and consumer instructions.                                                                                     |
+
+[execution-flow]: https://github.com/askgina/evals/blob/main/ai_docs/execution-evals-flow.md
+[handoff]: https://github.com/askgina/evals/tree/main/ai_docs/evals-handoff
 
 ---
 
@@ -303,8 +314,9 @@ Corrections create immutable revisions. Privacy withdrawal removes previous snap
 bytes, including older notices, and retains only safe index references and a notice.
 
 Canonical DTO fixtures, field definitions, request formats and consumer instructions
-live in `ai_docs/evals-handoff/` in the repository. The existing app reads publication
-and index JSON at `/#/handoff`, using erased contract types, not evaluator runtime.
+live in [`ai_docs/evals-handoff/`][handoff] in askgina/evals. The leaderboard app
+there reads publication and index JSON at `/#/handoff`, using erased contract types,
+not evaluator runtime.
 
 ## Live trials
 

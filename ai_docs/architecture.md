@@ -138,7 +138,7 @@ conformance, artifact clean-install/runtime, and public-boundary gates on pull
 requests. These workflows use `pull_request` with `contents: read`, but `main`
 has no protected required checks, so they do not gate merge. The authenticated Codex
 remote smoke runs separately on same-repository pushes at the immutable pushed SHA;
-it never runs in a pull-request job. A separate manual Responses live-smoke workflow
-may read two protected secrets and uploads only the
-sanitized aggregate. There is no release job, OIDC, package writer, remote cache,
-or publication authority.
+it never runs in a pull-request job. The manual Responses live-eval workflow moved
+to [askgina/evals](https://github.com/askgina/evals) with the leaderboard app and
+results. There is no release job, OIDC, package writer, remote cache, or publication
+authority.
