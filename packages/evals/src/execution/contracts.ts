@@ -1,7 +1,8 @@
 import { Data, Schema, type Effect } from "effect";
 
 /**
- * Shared contracts for execution evals (ai_docs/execution-evals-flow.md).
+ * Shared contracts for execution evals. The design note moved to askgina/evals:
+ * https://github.com/askgina/evals/blob/main/ai_docs/execution-evals-flow.md
  *
  * Units — never binary floats for money:
  * - Asset amounts: integer base units (wei, lamports, 1e-6 USDC). Serialized as decimal-integer

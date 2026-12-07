@@ -158,12 +158,16 @@ packaged plugin. Keep the same prompts and results across versions.
 | ----------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `smoke.yaml`, `fixtures/synthetic-observations.yaml`        | 12-case routing seed and its observations | `tools/pack-artifacts.ts` writes the replay aggregate into the release `evals.json` receipt, and `tools/verify-artifacts.ts` replays it again and fails on a mismatch. Changing scores here means repacking the release artifacts. |
 | `activation.yaml`                                           | 25-case skill-activation corpus           | Packaged in `@askgina/plugin-core` with `smoke.yaml`, `families/`, and `fixtures/`.                                                                                                                                                |
-| `families/`                                                 | 38 full-catalog routing cases, four files | `perps.yaml` and `predictions.yaml` are hashed into the regrade receipts that `bun run evals:check-grading` verifies. `spot.yaml` is the suite used by `packages/evals/__tests__/omp-harness.test.ts`.                             |
+| `families/`                                                 | 38 full-catalog routing cases, four files | The askgina/evals copies of `perps.yaml` and `predictions.yaml` are hashed into its regrade receipts (see below). `spot.yaml` is the suite used by `packages/evals/__tests__/omp-harness.test.ts`.                                 |
 | `results/2026-08-19-gpt-5.6-terra-production-baseline.json` | Sanitized historical baseline             | Reference only; see [Production baseline](#production-baseline-2026-08-19).                                                                                                                                                        |
 
-Editing `families/perps.yaml` or `families/predictions.yaml` makes
-`bun run evals:check-grading` report a stale receipt. Rerun the matching script,
-`tools/regrade-eval-perps.ts` or `tools/regrade-eval-search.ts`, to regenerate it.
+The regrade receipts and their check (`bun run evals:check-grading`, with
+`tools/regrade-eval-perps.ts` and `tools/regrade-eval-search.ts`) moved to
+[askgina/evals](https://github.com/askgina/evals) and hash that repository's
+copy of `families/perps.yaml` and `families/predictions.yaml`. Editing those
+files here no longer changes a receipt in this repository; make the same edit
+in askgina/evals and regenerate the receipts there if published grading should
+follow.
 
 ---
 
