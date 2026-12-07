@@ -5,18 +5,10 @@
   "license": "Apache-2.0",
   "workspaces": [
     "packages/*",
-    "plugins/ask-gina",
-    "apps/*"
+    "plugins/ask-gina"
   ],
   "type": "module",
   "scripts": {
-    "evals:dev": "bun run --cwd apps/evals dev",
-    "evals:build": "bun run --cwd apps/evals build",
-    "evals:check-public": "bun tools/check-eval-public-artifacts.ts",
-    "evals:check-grading": "bun tools/regrade-eval-search.ts --check && bun tools/regrade-eval-perps.ts --check",
-    "evals:typecheck": "bun run --cwd apps/evals typecheck",
-    "storybook": "bun run --cwd apps/evals storybook",
-    "build-storybook": "bun run --cwd apps/evals build-storybook",
     "fmt:check": "vp fmt --check .",
     "lint": "bun run build && vp lint --deny-warnings .",
     "check": "vp run quality",
@@ -58,7 +50,6 @@
     "@effect/platform-bun": "4.0.0-rc.111",
     "@effect/tsgo": "0.55.0",
     "@effect/vitest": "4.0.0-rc.111",
-    "@shadcn/lint": "0.1.0",
     "@types/bun": "1.4.0",
     "@types/node": "25.6.0",
     "effect": "4.0.0-rc.111",
@@ -85,9 +76,5 @@
   "engines": {
     "bun": "1.4.x"
   },
-  "packageManager": "bun@1.4.0",
-  "patchedDependencies": {
-    "@storybook/react@10.6.3": "patches/@storybook%2Freact@10.6.3.patch",
-    "react-docgen-typescript@2.4.0": "patches/react-docgen-typescript@2.4.0.patch"
-  }
+  "packageManager": "bun@1.4.0"
 }

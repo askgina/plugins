@@ -30,62 +30,6 @@ export const PUBLIC_SOURCE_ASSETS: readonly PublicSourceAsset[] = [
     bytes: 287423,
     kind: "jpeg",
   },
-
-  // User-supplied Cognition avatars, verified for light and dark themes.
-  {
-    path: "apps/evals/public/images/model-logos/cognition-avatar-black.png",
-    sha256: "b1fb2f8df71414bd998dc964dd5554f46cb5ac773073457833e57afc5341a3c2",
-    bytes: 21810,
-    kind: "png",
-  },
-  {
-    path: "apps/evals/public/images/model-logos/cognition-avatar-white.png",
-    sha256: "ec8073d7c7a35036d2d7dfce43de9df2639d4739ff5547a2d57ca97b2f4714eb",
-    bytes: 20973,
-    kind: "png",
-  },
-  {
-    path: "apps/evals/public/fonts/NebulaSans-Book.woff2",
-    sha256: "4d396c7c7f93b3f9d8e90d5a8c5e28b29266243946d4320783abc3628d9ef8df",
-    bytes: 70652,
-    kind: "woff2",
-  },
-  {
-    path: "apps/evals/public/fonts/NebulaSans-Medium.woff2",
-    sha256: "5d185acda0c62e1cc156a7508a98c37c56014690e79697c071b0fd2babcb00cb",
-    bytes: 71036,
-    kind: "woff2",
-  },
-  {
-    path: "apps/evals/public/fonts/NebulaSans-Semibold.woff2",
-    sha256: "0e7cd15b1fea9ed847b48f8d53dca88f54f016c352aaa8f895731b3d44d8fc64",
-    bytes: 72020,
-    kind: "woff2",
-  },
-  {
-    path: "apps/evals/public/fonts/geist-mono.woff2",
-    sha256: "d3169faa71ed70a6db519fa5745fda36a38bd0328cb41eb2b7ee09bb3c2b453b",
-    bytes: 62216,
-    kind: "woff2",
-  },
-  {
-    path: "apps/evals/public/images/hero-watercolor-landscape.webp",
-    sha256: "8eb6c16ace76975235321402660b4de444ad55dceb4375bf1148dcdedd4df0c7",
-    bytes: 85488,
-    kind: "webp",
-  },
-  {
-    path: "apps/evals/public/apple-touch-icon.png",
-    sha256: "649853e67f8eba6da365192d1725a27978928d6b99702234990398044ff88480",
-    bytes: 4200,
-    kind: "png",
-  },
-  {
-    path: "apps/evals/public/favicon.ico",
-    sha256: "00d7f7999e1d6890675433f79f195f28dd692cc794b17eacb9656412f6ed3106",
-    bytes: 5430,
-    kind: "ico",
-  },
 ];
 
 export const isAttestedPublicSourceAsset: {

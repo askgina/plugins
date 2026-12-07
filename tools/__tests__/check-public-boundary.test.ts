@@ -11,7 +11,11 @@ import {
   scanPublicBoundaryFile,
 } from "../check-public-boundary";
 import { loadArtifactPackages } from "../pack-artifacts";
-import { isAttestedPublicSourceAsset, type PublicSourceAsset } from "../public-source-assets";
+import {
+  PUBLIC_SOURCE_ASSETS,
+  isAttestedPublicSourceAsset,
+  type PublicSourceAsset,
+} from "../public-source-assets";
 
 const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -20,8 +24,8 @@ const WOFF2 = Uint8Array.from([0x77, 0x4f, 0x46, 0x32, 0, 1, 2, 3]);
 const WEBP = Uint8Array.from([
   0x52, 0x49, 0x46, 0x46, 12, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0, 1, 2, 3,
 ]);
-const FONT_PATH = "apps/evals/public/fonts/geist-mono.woff2";
-const IMAGE_PATH = "apps/evals/public/images/hero-watercolor-landscape.webp";
+const FONT_PATH = "fixtures/public/fonts/geist-mono.woff2";
+const IMAGE_PATH = "fixtures/public/images/hero-watercolor-landscape.webp";
 const inventory: readonly PublicSourceAsset[] = [
   {
     path: FONT_PATH,
@@ -64,7 +68,7 @@ describe("public binary boundary", () => {
     );
   });
 
-  it("admits only attested app bytes at their reviewed paths", () => {
+  it("admits only attested asset bytes at their reviewed paths", () => {
     assert.deepStrictEqual(findPublicBinaryBoundaryRules(FONT_PATH, WOFF2, inventory), []);
     assert.deepStrictEqual(findPublicBinaryBoundaryRules(IMAGE_PATH, WEBP, inventory), []);
     assert.deepStrictEqual(findPublicBinaryBoundaryRules(WOFF2, inventory)(FONT_PATH), []);
@@ -85,30 +89,28 @@ describe("public binary boundary", () => {
       "unscannable-binary-file",
     ]);
     assert.deepStrictEqual(
-      findPublicBinaryBoundaryRules("apps/evals/src/geist-mono.woff2", WOFF2, inventory),
+      findPublicBinaryBoundaryRules("fixtures/src/geist-mono.woff2", WOFF2, inventory),
       ["unscannable-binary-file"],
     );
     assert.deepStrictEqual(
-      findPublicBinaryBoundaryRules("apps/evals/public/fonts/unlisted.woff2", WOFF2, inventory),
+      findPublicBinaryBoundaryRules("fixtures/public/fonts/unlisted.woff2", WOFF2, inventory),
       ["unscannable-binary-file"],
     );
     assert.deepStrictEqual(findPublicBinaryBoundaryRules(tampered, inventory)(FONT_PATH), [
       "unscannable-binary-file",
     ]);
     assert.deepStrictEqual(
-      findPublicBinaryBoundaryRules(WOFF2, inventory)("apps/evals/src/geist-mono.woff2"),
+      findPublicBinaryBoundaryRules(WOFF2, inventory)("fixtures/src/geist-mono.woff2"),
       ["unscannable-binary-file"],
     );
     assert.deepStrictEqual(
-      findPublicBinaryBoundaryRules(WOFF2, inventory)("apps/evals/public/fonts/unlisted.woff2"),
+      findPublicBinaryBoundaryRules(WOFF2, inventory)("fixtures/public/fonts/unlisted.woff2"),
       ["unscannable-binary-file"],
     );
     assert.isFalse(isAttestedPublicSourceAsset(tampered, inventory)(FONT_PATH));
+    assert.isFalse(isAttestedPublicSourceAsset(WOFF2, inventory)("fixtures/src/geist-mono.woff2"));
     assert.isFalse(
-      isAttestedPublicSourceAsset(WOFF2, inventory)("apps/evals/src/geist-mono.woff2"),
-    );
-    assert.isFalse(
-      isAttestedPublicSourceAsset(WOFF2, inventory)("apps/evals/public/fonts/unlisted.woff2"),
+      isAttestedPublicSourceAsset(WOFF2, inventory)("fixtures/public/fonts/unlisted.woff2"),
     );
   });
 
@@ -154,7 +156,7 @@ describe("public binary boundary", () => {
       [],
     );
     assert.deepStrictEqual(
-      findPublicBinaryBoundaryRules("apps/evals/public/images/hyperliquid-chart.png", PNG),
+      findPublicBinaryBoundaryRules("docs/images/hyperliquid-chart.png", PNG),
       ["unscannable-binary-file"],
     );
   });
@@ -178,15 +180,18 @@ describe("public binary boundary", () => {
     }
   });
 
-  it("rejects lookalike bytes at reviewed app paths", () => {
-    assert.deepStrictEqual(findPublicBinaryBoundaryRules(FONT_PATH, WOFF2), [
+  it("rejects lookalike bytes at reviewed asset paths", () => {
+    const reviewedPath = "docs/images/product/chatgpt-lp-positions.jpg";
+    const lookalike = Uint8Array.from([0xff, 0xd8, 0xff, 0, 0xff, 0xd9]);
+    assert.isTrue(PUBLIC_SOURCE_ASSETS.some((asset) => asset.path === reviewedPath));
+    assert.deepStrictEqual(findPublicBinaryBoundaryRules(reviewedPath, lookalike), [
       "unscannable-binary-file",
     ]);
-    assert.deepStrictEqual(findPublicBinaryBoundaryRules(WOFF2)(FONT_PATH), [
+    assert.deepStrictEqual(findPublicBinaryBoundaryRules(lookalike)(reviewedPath), [
       "unscannable-binary-file",
     ]);
-    assert.isFalse(isAttestedPublicSourceAsset(FONT_PATH, WOFF2));
-    assert.isFalse(isAttestedPublicSourceAsset(WOFF2)(FONT_PATH));
+    assert.isFalse(isAttestedPublicSourceAsset(reviewedPath, lookalike));
+    assert.isFalse(isAttestedPublicSourceAsset(lookalike)(reviewedPath));
   });
 });
 
